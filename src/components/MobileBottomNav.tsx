@@ -190,6 +190,7 @@ function BottomNavLink({
 
   return (
     <Link
+      prefetch={false}
       href={item.href}
       aria-current={
         active
@@ -395,6 +396,7 @@ export default function MobileBottomNav({
         />
 
         <Link
+          prefetch={false}
           href="/products/add"
           aria-current={
             addActive
@@ -420,6 +422,7 @@ export default function MobileBottomNav({
         </Link>
 
         <Link
+          prefetch={false}
           href="/products"
           aria-current={
             productsActive
@@ -549,6 +552,7 @@ export default function MobileBottomNav({
 
                   return (
                     <Link
+                      prefetch={false}
                       key={
                         item.href
                       }

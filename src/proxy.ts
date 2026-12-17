@@ -1,3 +1,4 @@
+import { getMasterDashboardLocked } from "@/lib/masterDashboardLock";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   evaluateAccessPolicy,
@@ -317,54 +318,6 @@ function forbiddenApi(message: string) {
   );
 }
 
-async function getLockedFromMaster(
-  blogId: number
-): Promise<boolean> {
-  try {
-    const base = (
-      process.env.MASTER_WP_URL || ""
-    ).replace(/\/$/, "");
-
-    const key = process.env.MASTER_API_KEY || "";
-
-    if (!base || !key || !blogId) {
-      return false;
-    }
-
-    const response = await fetch(
-      `${base}/wp-json/letz/v1/master-vendors/${blogId}`,
-      {
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "X-Letz-Master-Key": key,
-        },
-        cache: "no-store",
-      }
-    );
-
-    if (!response.ok) {
-      return false;
-    }
-
-    const parsed: unknown = await response
-      .json()
-      .catch(() => null);
-
-    if (!isRecord(parsed)) {
-      return false;
-    }
-
-    const dashboardAccess = parsed.dashboard_access;
-
-    return (
-      isRecord(dashboardAccess) &&
-      dashboardAccess.locked === true
-    );
-  } catch {
-    return false;
-  }
-}
-
 async function getOnboardingStatus(
   req: NextRequest
 ): Promise<OnboardingStatusResponse | null> {
@@ -517,9 +470,7 @@ export async function proxy(req: NextRequest) {
       status,
       agreementAccepted,
     ] = await Promise.all([
-      getLockedFromMaster(
-        authorizedTenant.blog_id
-      ),
+      getMasterDashboardLocked(authorizedTenant.blog_id, "proxy"),
       getOnboardingStatus(req),
       getAgreementAccepted(
         req,
@@ -634,9 +585,7 @@ export async function proxy(req: NextRequest) {
     status,
     agreementAccepted,
   ] = await Promise.all([
-    getLockedFromMaster(
-      authorizedTenant.blog_id
-    ),
+    getMasterDashboardLocked(authorizedTenant.blog_id, "proxy"),
     getOnboardingStatus(req),
     getAgreementAccepted(
       req,

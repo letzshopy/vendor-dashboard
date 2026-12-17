@@ -603,6 +603,7 @@ export default function Topbar({
               <SearchIcon className="h-5 w-5" />
             </button>
             <Link
+  prefetch={false}
   href="/settings"
   className="ls-focus-ring hidden h-10 w-10 items-center justify-center rounded-xl border border-[#C8D4E2] bg-white text-[#334155] md:border-[#40518F] md:bg-[#2A3A74] md:text-white hover:bg-[#344785] md:inline-flex"
   aria-label="Settings"
@@ -702,6 +703,7 @@ export default function Topbar({
 
                   <div className="flex items-center justify-between border-t border-slate-100 px-3 py-2">
                     <Link
+                      prefetch={false}
                       href="/orders"
                       className="text-[11px] font-medium text-primary hover:text-heading"
                     >
