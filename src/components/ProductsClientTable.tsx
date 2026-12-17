@@ -169,6 +169,7 @@ function ActionMenu({
         <div className="absolute right-0 top-11 z-[80] w-[220px] max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_45px_rgba(38,51,95,0.2)]">
           <Link
             href={`/products/${product.id}/edit`}
+            prefetch={false}
             className={`${itemClass} text-slate-700 hover:bg-slate-50`}
             onClick={() => setOpen(false)}
           >
@@ -968,6 +969,7 @@ export default function ProductsClientTable({
 
                     <Link
                       href={`/products/${product.id}`}
+                      prefetch={false}
                       title={product.name}
                       className="min-w-0 flex-1 line-clamp-2 text-sm font-extrabold leading-5 text-[#26335F]"
                     >
@@ -1046,6 +1048,7 @@ export default function ProductsClientTable({
 
                       <Link
                         href={`/products/${product.id}/edit`}
+                        prefetch={false}
                         className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF1FA] px-3 text-xs font-extrabold text-[#2E3F7D]"
                       >
                         Edit
@@ -1132,6 +1135,7 @@ export default function ProductsClientTable({
                       <div className="min-w-0">
                         <Link
                           href={`/products/${product.id}`}
+                          prefetch={false}
                           title={product.name}
                           className="block max-w-[300px] truncate font-bold text-[#26335F] hover:text-[#5366B7]"
                         >
@@ -1183,6 +1187,7 @@ export default function ProductsClientTable({
                     <div className="flex items-center justify-end gap-2">
                       <Link
                         href={`/products/${product.id}/edit`}
+                        prefetch={false}
                         className="inline-flex min-h-9 items-center justify-center rounded-xl bg-[#EEF1FA] px-3 text-xs font-bold text-[#2E3F7D]"
                       >
                         Edit
