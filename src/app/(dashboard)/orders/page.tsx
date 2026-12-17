@@ -244,6 +244,7 @@ export default async function OrdersPage() {
         description="Review, fulfil and communicate every customer order from one workspace."
         actions={
           <Link
+            prefetch={false}
             href="/orders/new"
             className={buttonClassName({
               variant:
@@ -263,6 +264,7 @@ export default async function OrdersPage() {
           </div>
 
           <Link
+            prefetch={false}
             href="/orders/new"
             className={buttonClassName({
               variant:

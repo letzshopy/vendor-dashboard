@@ -1,3 +1,4 @@
+import { getMasterDashboardLocked } from "@/lib/masterDashboardLock";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -58,54 +59,6 @@ function parseTenantCookie(
     return isRecord(parsed) ? parsed : null;
   } catch {
     return null;
-  }
-}
-
-async function getDashboardLockedFromMaster(
-  blogId: number
-): Promise<boolean> {
-  try {
-    const base = (
-      process.env.MASTER_WP_URL || ""
-    ).replace(/\/$/, "");
-
-    const key = process.env.MASTER_API_KEY || "";
-
-    if (!base || !key || !blogId) {
-      return false;
-    }
-
-    const response = await fetch(
-      `${base}/wp-json/letz/v1/master-vendors/${blogId}`,
-      {
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "X-Letz-Master-Key": key,
-        },
-        cache: "no-store",
-      }
-    );
-
-    if (!response.ok) {
-      return false;
-    }
-
-    const parsed: unknown = await response
-      .json()
-      .catch(() => null);
-
-    if (!isRecord(parsed)) {
-      return false;
-    }
-
-    const dashboardAccess = parsed.dashboard_access;
-
-    return (
-      isRecord(dashboardAccess) &&
-      dashboardAccess.locked === true
-    );
-  } catch {
-    return false;
   }
 }
 
@@ -260,9 +213,7 @@ export default async function DashboardLayout({
     subscription,
     agreementAccepted,
   ] = await Promise.all([
-    getDashboardLockedFromMaster(
-      authorizedStore.blog_id
-    ),
+    getMasterDashboardLocked(authorizedStore.blog_id, "layout"),
     authorizedStore.store_type === "standalone"
       ? Promise.resolve(null)
       : getDashboardSubscription(cookieHeader),

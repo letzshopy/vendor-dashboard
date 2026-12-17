@@ -568,6 +568,7 @@ export default function Sidebar({
       <div className="flex h-full min-h-0 flex-col bg-[#26366E]">
         <div className="border-b border-[#1D2A5A] bg-[#223064] px-3 py-3">
           <Link
+            prefetch={false}
             href="/dashboard"
             className="ls-focus-ring flex min-h-10 items-center gap-2 rounded-xl px-3 text-[12px] font-bold text-indigo-100 transition hover:bg-[#314784] hover:text-white"
           >
@@ -599,6 +600,7 @@ export default function Sidebar({
 
                 return (
                   <Link
+                    prefetch={false}
                     key={item.href}
                     href={item.href}
                     aria-current={
@@ -791,6 +793,7 @@ export default function Sidebar({
 
                         return (
                           <Link
+                            prefetch={false}
                             key={item.href}
                             href={
                               item.ready

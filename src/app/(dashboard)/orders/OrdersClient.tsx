@@ -723,6 +723,7 @@ function OrderActionSheet({
             <div className="grid gap-2">
               <Link
                 href={`/orders/${order.id}`}
+                prefetch={false}
                 onClick={() =>
                   setOpen(
                     false
@@ -1649,6 +1650,7 @@ export default function OrdersClient({
 
                         <Link
                           href={`/orders/${order.id}`}
+                          prefetch={false}
                           className="min-w-0 flex-1 truncate text-[15px] font-black tracking-[-0.01em] text-white hover:text-white hover:underline"
                         >
                           Order #
@@ -1800,6 +1802,7 @@ export default function OrdersClient({
 
                         <Link
                           href={`/orders/${order.id}`}
+                          prefetch={false}
                           className="mt-3 flex min-h-10 w-full items-center justify-between rounded-xl bg-primary/5 px-3 text-sm font-extrabold text-primary"
                         >
                           <span>View order</span>
@@ -1945,6 +1948,7 @@ export default function OrdersClient({
                       <td className="px-4 py-4">
                         <Link
                           href={`/orders/${order.id}`}
+                          prefetch={false}
                           className="font-extrabold text-primary hover:underline"
                         >
                           #
